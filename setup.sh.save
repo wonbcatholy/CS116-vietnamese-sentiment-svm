@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# setup.sh — Cài đặt môi trường và chạy toàn bộ pipeline
+# Chạy: bash setup.sh
+
+set -e
+echo "========================================"
+echo " Vietnamese Sentiment SVM — Setup"
+echo "========================================"
+
+# 1. Tạo virtual environment
+echo ""
+echo "[1/4] Tạo virtual environment Python..."
+python3 -m venv venv
+source venv/bin/activate
+
+# 2. Cài thư viện
+echo ""
+echo "[2/4] Cài đặt thư viện từ requirements.txt..."
+pip install --upgrade pip -q
+pip install -r requirements.txt -q
+echo "      Done."
+
+# 3. Sinh dữ liệu huấn luyện
+echo ""
+echo "[3/4] Sinh dữ liệu huấn luyện..."
+python3 gen_data.py
+
+# 4. Train model
+echo ""
+echo "[4/4] Huấn luyện mô hình SVM..."
+python3 train.py
+
+echo ""echo "========================================"
+echo " Setup hoàn tất!"
+echo " Chạy demo: source venv/bin/activate && python3 inference.py"
+echo "========================================"
