@@ -165,7 +165,7 @@ Label + Confidence Score
 | 5-fold CV F1-macro | ~0.93+ |
 | Negative recall | cao (nhờ class_weight=3) |
 
-> Dataset mẫu có **213 câu** (71 mỗi nhãn). Thay `data/train.csv` bằng dữ liệu thực tế để cải thiện độ chính xác.
+> Dataset mẫu có **2000 câu** (667 mỗi nhãn). Thay `data/train.csv` bằng dữ liệu thực tế để cải thiện độ chính xác.
 
 ---
 
